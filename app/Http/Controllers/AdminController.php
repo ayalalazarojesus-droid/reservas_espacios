@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class AdminController extends Controller
 {
-    public function dashboard()
+    public function dashboard(): View
     {
         $resumen = [
             'espacios' => 5,
@@ -18,7 +20,7 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('resumen'));
     }
 
-    public function espacios()
+    public function espacios(): View
     {
         $espacios = [
             ['id' => 1, 'nombre' => 'Sala de Reuniones A', 'tipo' => 'Sala de reuniones', 'capacidad' => 10, 'estado' => 'Disponible'],
@@ -31,14 +33,20 @@ class AdminController extends Controller
         return view('admin.espacios', compact('espacios'));
     }
 
-    public function crearEspacio()
+    public function crearEspacio(): View
     {
-        $tipos = ['Sala de reuniones', 'Laboratorio', 'Cómputo', 'Aula', 'Trabajo colaborativo'];
+        $tipos = [
+            'Sala de reuniones',
+            'Laboratorio',
+            'Cómputo',
+            'Aula',
+            'Trabajo colaborativo',
+        ];
 
         return view('admin.crear-espacio', compact('tipos'));
     }
 
-    public function guardarEspacio(Request $request)
+    public function guardarEspacio(Request $request): RedirectResponse
     {
         $request->validate([
             'nombre' => ['required', 'string', 'max:80'],
@@ -55,13 +63,41 @@ class AdminController extends Controller
             ->with('mensaje', 'Los datos del espacio fueron validados correctamente.');
     }
 
-    public function reservas()
+    public function reservas(): View
     {
         $reservas = [
-            ['id' => 1, 'cliente' => 'Carlos Mendoza', 'espacio' => 'Sala de Reuniones A', 'fecha' => '14/11/2026', 'horario' => '09:00 - 11:00', 'estado' => 'Confirmada'],
-            ['id' => 2, 'cliente' => 'Ana Torres', 'espacio' => 'Coworking', 'fecha' => '14/11/2026', 'horario' => '14:00 - 16:00', 'estado' => 'Pendiente'],
-            ['id' => 3, 'cliente' => 'Luis Rojas', 'espacio' => 'Sala de Cómputo', 'fecha' => '15/11/2026', 'horario' => '10:00 - 12:00', 'estado' => 'Confirmada'],
-            ['id' => 4, 'cliente' => 'María Vega', 'espacio' => 'Laboratorio 1', 'fecha' => '16/11/2026', 'horario' => '08:00 - 10:00', 'estado' => 'Pendiente'],
+            [
+                'id' => 1,
+                'cliente' => 'Carlos Mendoza',
+                'espacio' => 'Sala de Reuniones A',
+                'fecha' => '14/11/2026',
+                'horario' => '09:00 - 11:00',
+                'estado' => 'Confirmada',
+            ],
+            [
+                'id' => 2,
+                'cliente' => 'Ana Torres',
+                'espacio' => 'Coworking',
+                'fecha' => '14/11/2026',
+                'horario' => '14:00 - 16:00',
+                'estado' => 'Pendiente',
+            ],
+            [
+                'id' => 3,
+                'cliente' => 'Luis Rojas',
+                'espacio' => 'Sala de Cómputo',
+                'fecha' => '15/11/2026',
+                'horario' => '10:00 - 12:00',
+                'estado' => 'Confirmada',
+            ],
+            [
+                'id' => 4,
+                'cliente' => 'María Vega',
+                'espacio' => 'Laboratorio 1',
+                'fecha' => '16/11/2026',
+                'horario' => '08:00 - 10:00',
+                'estado' => 'Pendiente',
+            ],
         ];
 
         return view('admin.reservas', compact('reservas'));
