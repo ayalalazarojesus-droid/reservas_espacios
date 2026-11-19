@@ -6,7 +6,7 @@
 @section('contenido')
     <section class="page-heading">
         <h1>Registrar reserva</h1>
-        <p>Completa el formulario. La información se validará y se guardará en la base de datos.</p>
+        <p>Completa el formulario. La reserva debe respetar la capacidad y el horario del espacio.</p>
     </section>
 
     <section class="form-panel">
@@ -20,7 +20,7 @@
                         <option value="">Seleccione un espacio</option>
                         @foreach($espacios as $espacio)
                             <option value="{{ $espacio->id }}" @selected((string) old('espacio', $espacioSeleccionado) === (string) $espacio->id)>
-                                {{ $espacio->nombre }} - capacidad {{ $espacio->capacidad }}
+                                {{ $espacio->nombre }} - {{ substr($espacio->hora_apertura, 0, 5) }} a {{ substr($espacio->hora_cierre, 0, 5) }} - capacidad {{ $espacio->capacidad }}
                             </option>
                         @endforeach
                     </select>
