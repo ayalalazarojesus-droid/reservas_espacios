@@ -601,3 +601,46 @@ tr:last-child td {
         margin-top: 40px;
     }
 }
+
+.panel-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.dashboard-table {
+    margin-bottom: 18px;
+}
+
+.dashboard-actions {
+    margin-top: 18px;
+}
+
+.empty-cell {
+    padding: 24px;
+    color: var(--gris);
+    text-align: center;
+}
+
+.badge.disponible,
+.badge.confirmada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.pendiente,
+.badge.mantenimiento {
+    background: #fef3c7;
+    color: var(--advertencia);
+}
+
+.badge.reservado {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge.cancelada {
+    background: #fee2e2;
+    color: #991b1b;
+}
