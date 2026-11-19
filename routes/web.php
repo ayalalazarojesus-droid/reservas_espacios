@@ -22,7 +22,10 @@ Route::middleware(['auth', 'tipo:admin'])
         Route::get('/espacios', [AdminController::class, 'espacios'])->name('espacios');
         Route::get('/espacios/crear', [AdminController::class, 'crearEspacio'])->name('espacios.crear');
         Route::post('/espacios/crear', [AdminController::class, 'guardarEspacio'])->name('espacios.guardar');
+        Route::get('/espacios/{espacio}/disponibilidad', [AdminController::class, 'editarDisponibilidad'])->name('espacios.disponibilidad');
+        Route::put('/espacios/{espacio}/disponibilidad', [AdminController::class, 'actualizarDisponibilidad'])->name('espacios.disponibilidad.actualizar');
         Route::get('/reservas', [AdminController::class, 'reservas'])->name('reservas');
+        Route::patch('/reservas/{reserva}/estado', [AdminController::class, 'actualizarReserva'])->name('reservas.estado');
     });
 
 Route::middleware(['auth', 'tipo:cliente'])
