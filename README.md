@@ -94,7 +94,7 @@ Las credenciales se utilizan únicamente para pruebas académicas.
 - `docs/hito2/avance.md` y `avance.docx`: estado del módulo cliente.
 - `docs/hito2/pruebas.md` y `pruebas.docx`: pruebas manuales realizadas.
 - `docs/hito2/capturas/`: evidencias visuales del Hito 2.
-- `docs/hito2/video/`: video de demostración.
+- `docs/hito2/video.md`: enlace al video de demostración alojado en Google Drive.
 - `docs/hito2/informe-evidencias-hito2.docx`: informe de evidencias.
 
 ## Base de datos

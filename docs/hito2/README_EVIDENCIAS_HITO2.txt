@@ -30,10 +30,7 @@ Comparación del listado de espacios: Hito 1 con datos estáticos vs. Hito 2 con
 10-comparacion-reservas-hito1-hito2.png
 Comparación de reservas: Hito 1 estático vs. Hito 2 con persistencia real.
 
-video/video-demostracion-hito2.mp4
-Video grabado por el estudiante mostrando el funcionamiento del módulo.
+VIDEO DE DEMOSTRACIÓN
+https://drive.google.com/file/d/17IXVGYRscV-XeLqYdyjc9ZGslApKMBw6/view?usp=sharing
 
-PENDIENTE PARA EL CIERRE:
-- Captura final del historial de commits de GitHub una vez realizados los commits del Hito 2.
-- Captura o referencia al Pull Request de feature/modulo-cliente hacia develop/main.
-- Enlace público o accesible del video para colocarlo en el informe/Classroom.
+El historial de commits y los Pull Requests se verifican directamente en el repositorio de GitHub del proyecto.
