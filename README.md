@@ -1,19 +1,23 @@
 # Sistema de Reservas de Espacios de Trabajo
 
-Proyecto desarrollado en Laravel para el Hito 1 del curso Lenguaje de Programación III.
+Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El estado actual incorpora la base del Hito 1 y el módulo principal del cliente correspondiente al Hito 2.
 
-## Funcionalidades del Hito 1
+## Funcionalidades implementadas
 
 - Registro, inicio y cierre de sesión mediante Laravel Starter Kit.
-- Dos tipos de usuario: administrador y cliente.
+- Roles `admin` y `cliente` con rutas protegidas por middleware.
 - Redirección al panel correspondiente según el tipo de usuario.
-- Rutas privadas protegidas con middleware.
-- Acceso incorrecto entre roles bloqueado con respuesta 403.
-- Panel y navegación diferenciados para administrador y cliente.
-- Formularios Blade con `@csrf`, validación y mensajes de error.
-- Tablas alimentadas por arreglos estáticos definidos en los controladores.
-- No se utilizan consultas Eloquent ni `DB::` para los datos de las vistas del Hito 1.
-- Paleta visual centralizada mediante variables CSS.
+- Bloqueo 403 cuando un usuario intenta ingresar al módulo de otro rol.
+- Diseño común con branding y menú desplegable.
+- Modelo `Espacio` con datos almacenados en la base de datos.
+- Modelo `Reserva` relacionado con usuario y espacio.
+- Listado de espacios obtenido mediante Eloquent.
+- Formulario de reserva con validación de datos.
+- Registro real de reservas en la tabla `reservas`.
+- Historial de reservas filtrado por el usuario autenticado.
+- Dashboard del cliente con conteos reales.
+- Seeders para usuarios, espacios y reservas de prueba.
+- Pruebas automáticas del módulo principal del cliente.
 
 ## Requisitos
 
@@ -24,56 +28,38 @@ Proyecto desarrollado en Laravel para el Hito 1 del curso Lenguaje de Programaci
 
 ## Instalación desde GitHub
 
-1. Clonar el repositorio.
-2. Entrar a la carpeta del proyecto.
-3. Instalar dependencias PHP:
-
 ```bash
 composer install
 ```
-
-4. Crear el archivo de entorno:
 
 En Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
-```
-
-5. Generar la clave de Laravel:
-
-```bash
 php artisan key:generate
-```
-
-6. Crear el archivo SQLite si todavía no existe:
-
-En Windows PowerShell:
-
-```powershell
 New-Item database/database.sqlite -ItemType File -Force
 ```
 
-7. Ejecutar migraciones y seeders:
+Crear la base y cargar datos de prueba:
 
 ```bash
-php artisan migrate --seed
+php artisan migrate:fresh --seed
 ```
 
-8. Instalar y compilar recursos del Starter Kit:
+Instalar y compilar recursos:
 
 ```bash
 npm install
 npm run build
 ```
 
-9. Iniciar Laravel:
+Iniciar Laravel:
 
 ```bash
 php artisan serve
 ```
 
-10. Abrir `http://127.0.0.1:8000`.
+Abrir `http://127.0.0.1:8000`.
 
 ## Usuarios de prueba
 
@@ -82,7 +68,7 @@ php artisan serve
 | Administrador | `admin@test.com` | `12345678` |
 | Cliente | `cliente@test.com` | `12345678` |
 
-Las credenciales son únicamente de prueba.
+Las credenciales se utilizan únicamente para pruebas académicas.
 
 ## Rutas principales
 
@@ -102,13 +88,15 @@ Las credenciales son únicamente de prueba.
 
 ## Documentación
 
-La carpeta `docs/` contiene:
+- `docs/branding.md`: identidad visual del sistema.
+- `docs/matriz-navegacion.md`: accesos por tipo de usuario.
+- `docs/bitacora.md` y `docs/bitacora.docx`: registro de desarrollo.
+- `docs/hito2/avance.md` y `avance.docx`: estado del módulo cliente.
+- `docs/hito2/pruebas.md` y `pruebas.docx`: pruebas manuales realizadas.
+- `docs/hito2/capturas/`: evidencias visuales del Hito 2.
+- `docs/hito2/video/`: video de demostración.
+- `docs/hito2/informe-evidencias-hito2.docx`: informe de evidencias.
 
-- `branding.md`: paleta y criterio visual.
-- `matriz-navegacion.md`: accesos por tipo de usuario.
-- `bitacora.md` y `bitacora.docx`: registro de actividades.
-- `evidencias/README.md`: lista de capturas que deben incorporarse antes de la entrega final.
+## Base de datos
 
-## Nota del Hito 1
-
-Los formularios validan los datos recibidos, pero todavía no almacenan espacios ni reservas. Los datos mostrados en tablas son arreglos estáticos enviados desde los controladores, de acuerdo con el alcance de este hito.
+El proyecto utiliza SQLite en el entorno de desarrollo. El archivo de base local no se versiona; las tablas se reconstruyen mediante migraciones y los datos de demostración mediante seeders. También se incluye `database/script.sql` como referencia de la estructura utilizada.

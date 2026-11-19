@@ -6,12 +6,15 @@
 @section('contenido')
     <section class="page-heading">
         <h1>Espacios disponibles</h1>
-        <p>Consulta la información básica de los espacios antes de realizar una reserva.</p>
+        <p>Consulta los espacios registrados en el sistema y selecciona uno para realizar una reserva.</p>
     </section>
 
     <section class="panel">
         <div class="panel-header">
-            <h2>Listado de espacios</h2>
+            <div>
+                <h2>Listado de espacios</h2>
+                <span class="panel-subtitle">Datos obtenidos desde la base de datos</span>
+            </div>
         </div>
 
         <div class="table-wrap">
@@ -28,27 +31,29 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($espacios as $espacio)
+                    @forelse($espacios as $espacio)
                         <tr>
-                            <td>{{ $espacio['nombre'] }}</td>
-                            <td>{{ $espacio['tipo'] }}</td>
-                            <td>{{ $espacio['capacidad'] }}</td>
-                            <td>{{ $espacio['ubicacion'] }}</td>
-                            <td>{{ $espacio['tarifa'] }}</td>
+                            <td>{{ $espacio->nombre }}</td>
+                            <td>{{ $espacio->tipo }}</td>
+                            <td>{{ $espacio->capacidad }} personas</td>
+                            <td>{{ $espacio->ubicacion }}</td>
+                            <td>S/ {{ number_format((float) $espacio->tarifa, 2) }}</td>
                             <td>
-                                <span class="badge {{ $espacio['estado'] === 'Disponible' ? 'available' : 'reserved' }}">
-                                    {{ $espacio['estado'] }}
-                                </span>
+                                <span class="badge {{ strtolower($espacio->estado) }}">{{ $espacio->estado }}</span>
                             </td>
                             <td>
-                                @if($espacio['estado'] === 'Disponible')
-                                    <a class="button" href="{{ route('cliente.reservar', ['espacio' => $espacio['id']]) }}">Reservar</a>
+                                @if($espacio->estado === 'Disponible')
+                                    <a class="button" href="{{ route('cliente.reservar', ['espacio' => $espacio->id]) }}">Reservar</a>
                                 @else
                                     <span class="stat-label">No disponible</span>
                                 @endif
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="7" class="empty-cell">No hay espacios registrados.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

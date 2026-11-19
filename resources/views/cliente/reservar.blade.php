@@ -1,12 +1,12 @@
 @extends('layouts.hito')
 
-@section('titulo', 'Realizar Reserva')
+@section('titulo', 'Registrar Reserva')
 @section('encabezado', 'Reservar')
 
 @section('contenido')
     <section class="page-heading">
-        <h1>Realizar reserva</h1>
-        <p>Completa los datos de la solicitud. En este hito se valida el formulario sin almacenarlo.</p>
+        <h1>Registrar reserva</h1>
+        <p>Completa el formulario. La información se validará y se guardará en la base de datos.</p>
     </section>
 
     <section class="form-panel">
@@ -19,8 +19,8 @@
                     <select id="espacio" name="espacio">
                         <option value="">Seleccione un espacio</option>
                         @foreach($espacios as $espacio)
-                            <option value="{{ $espacio['id'] }}" @selected((string) old('espacio', $espacioSeleccionado) === (string) $espacio['id'])>
-                                {{ $espacio['nombre'] }}
+                            <option value="{{ $espacio->id }}" @selected((string) old('espacio', $espacioSeleccionado) === (string) $espacio->id)>
+                                {{ $espacio->nombre }} - capacidad {{ $espacio->capacidad }}
                             </option>
                         @endforeach
                     </select>
@@ -29,13 +29,13 @@
 
                 <div class="form-group">
                     <label for="fecha">Fecha</label>
-                    <input id="fecha" name="fecha" type="date" value="{{ old('fecha') }}">
+                    <input id="fecha" name="fecha" type="date" min="{{ now()->toDateString() }}" value="{{ old('fecha') }}">
                     @error('fecha')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
 
                 <div class="form-group">
                     <label for="personas">Número de personas</label>
-                    <input id="personas" name="personas" type="number" min="1" max="30" value="{{ old('personas') }}" placeholder="Ej. 6">
+                    <input id="personas" name="personas" type="number" min="1" value="{{ old('personas') }}" placeholder="Ej. 4">
                     @error('personas')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
 
@@ -53,14 +53,14 @@
 
                 <div class="form-group full">
                     <label for="observacion">Observación</label>
-                    <textarea id="observacion" name="observacion" placeholder="Información adicional de la reserva">{{ old('observacion') }}</textarea>
+                    <textarea id="observacion" name="observacion" placeholder="Información adicional de la reserva (opcional)">{{ old('observacion') }}</textarea>
                     @error('observacion')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
             </div>
 
             <div class="form-actions">
                 <a class="button-secondary" href="{{ route('cliente.espacios') }}">Cancelar</a>
-                <button class="button" type="submit">Validar reserva</button>
+                <button class="button" type="submit">Guardar reserva</button>
             </div>
         </form>
     </section>
