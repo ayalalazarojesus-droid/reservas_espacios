@@ -6,12 +6,15 @@
 @section('contenido')
     <section class="page-heading">
         <h1>Reservas del sistema</h1>
-        <p>Consulta las solicitudes registradas para los distintos espacios.</p>
+        <p>Consulta las reservas registradas por los clientes y actualiza su estado.</p>
     </section>
 
     <section class="panel">
         <div class="panel-header">
-            <h2>Listado de reservas</h2>
+            <div>
+                <h2>Listado de reservas</h2>
+                <span class="panel-subtitle">{{ $reservas->count() }} reserva(s) registrada(s)</span>
+            </div>
         </div>
 
         <div class="table-wrap">
@@ -23,24 +26,39 @@
                         <th>Espacio</th>
                         <th>Fecha</th>
                         <th>Horario</th>
+                        <th>Personas</th>
                         <th>Estado</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($reservas as $reserva)
+                    @forelse($reservas as $reserva)
                         <tr>
-                            <td>{{ $reserva['id'] }}</td>
-                            <td>{{ $reserva['cliente'] }}</td>
-                            <td>{{ $reserva['espacio'] }}</td>
-                            <td>{{ $reserva['fecha'] }}</td>
-                            <td>{{ $reserva['horario'] }}</td>
+                            <td>R-{{ str_pad((string) $reserva->id, 4, '0', STR_PAD_LEFT) }}</td>
+                            <td>{{ $reserva->user->name }}</td>
+                            <td>{{ $reserva->espacio->nombre }}</td>
+                            <td>{{ $reserva->fecha->format('d/m/Y') }}</td>
+                            <td>{{ substr($reserva->hora_inicio, 0, 5) }} - {{ substr($reserva->hora_fin, 0, 5) }}</td>
+                            <td>{{ $reserva->personas }}</td>
+                            <td><span class="badge {{ strtolower($reserva->estado) }}">{{ $reserva->estado }}</span></td>
                             <td>
-                                <span class="badge {{ $reserva['estado'] === 'Confirmada' ? 'confirmed' : 'pending' }}">
-                                    {{ $reserva['estado'] }}
-                                </span>
+                                <form class="inline-form" method="POST" action="{{ route('admin.reservas.estado', $reserva) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="estado" aria-label="Estado de la reserva">
+                                        <option value="Pendiente" @selected($reserva->estado === 'Pendiente')>Pendiente</option>
+                                        <option value="Confirmada" @selected($reserva->estado === 'Confirmada')>Confirmada</option>
+                                        <option value="Rechazada" @selected($reserva->estado === 'Rechazada')>Rechazada</option>
+                                    </select>
+                                    <button class="button-small" type="submit">Guardar</button>
+                                </form>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="8" class="empty-cell">No hay reservas registradas.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
