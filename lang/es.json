@@ -42,5 +42,8 @@
     "Continue": "Continuar",
     "or you can": "o puedes",
     "login using a recovery code": "ingresar con un código de recuperación",
-    "login using an authentication code": "ingresar con un código de autenticación"
+    "login using an authentication code": "ingresar con un código de autenticación",
+    "Sign in with a passkey": "Ingresar con una clave de acceso",
+    "Authenticating...": "Verificando…",
+    "Or continue with email": "O continúa con tu correo"
 }

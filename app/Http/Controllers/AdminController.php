@@ -58,7 +58,7 @@ class AdminController extends Controller
             'tipo' => ['required', Rule::in(Espacio::TIPOS)],
             'capacidad' => ['required', 'integer', 'min:1', 'max:200'],
             'ubicacion' => ['required', 'string', 'max:100'],
-            'tarifa' => ['required', 'decimal:0,2', 'min:0', 'max:999999.99'],
+            'tarifa' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:999999.99'],
             ...$this->reglasDisponibilidad(),
         ]);
     }

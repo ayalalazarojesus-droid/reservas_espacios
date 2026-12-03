@@ -106,3 +106,15 @@ test('la cuenta con historial no se elimina', function () {
     Livewire::test('pages::settings.delete-user-modal')->set('password', 'password')->call('deleteUser')->assertHasErrors('password');
     expect($this->cliente->fresh())->not->toBeNull();
 });
+
+test('la edición rechaza importes inválidos en el servidor', function ($importe) {
+    $datos = $this->sala->only(['nombre', 'tipo', 'ubicacion', 'capacidad', 'estado', 'hora_apertura', 'hora_cierre']);
+    $this->actingAs($this->admin)->put(route('admin.espacios.actualizar', $this->sala), [...$datos, 'tarifa' => $importe])->assertSessionHasErrors('tarifa');
+    expect($this->sala->fresh()->tarifa)->toBe('19.99');
+})->with(['-1', '1000000', '0.333']);
+
+test('la reserva pagada no admite cambios administrativos', function () {
+    $this->post(route('cliente.reservas.pagar', $this->reserva))->assertSessionHasNoErrors();
+    $this->actingAs($this->admin)->patch(route('admin.reservas.estado', $this->reserva), ['estado' => 'Rechazada'])->assertSessionHasErrors('estado');
+    expect($this->reserva->fresh()->estado)->toBe('Confirmada');
+});
