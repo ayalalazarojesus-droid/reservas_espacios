@@ -1,6 +1,6 @@
 # Sistema de Reservas de Espacios de Trabajo
 
-Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El estado actual corresponde al Hito 3 y presenta un 70% de avance funcional verificable.
+Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El desarrollo funcional del hito final está implementado. Para completar la entrega quedan pendientes el video, las capturas y el cierre del informe, la etiqueta `v1.0` y la verificación del acceso del docente al repositorio.
 
 ## Funcionalidades implementadas
 
@@ -16,7 +16,7 @@ Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El
 - Panel del administrador con información obtenida de la base de datos.
 - Registro de nuevos espacios desde el módulo administrador.
 - Administración del estado y horario disponible de cada espacio.
-- Consulta de reservas reales desde el módulo administrador.
+- Consulta de reservas registradas desde el módulo administrador.
 - Actualización del estado de las reservas.
 - Seeders para usuarios, espacios y reservas de prueba.
 - Pruebas automáticas para los módulos cliente y administrador.
@@ -30,16 +30,11 @@ Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El
 - Edición y baja lógica de espacios. Se protegen los horarios, el aforo y las reservas activas, incluyendo las que están en curso.
 - Los horarios corresponden a America/Lima. Las pruebas automáticas utilizan SQLite en memoria.
 
-## Avance del Hito 3
-
-El avance se ha organizado sobre las funciones principales del proyecto. Las funciones completadas representan el 70% y el 30% restante se concentra en prevención de cruces de horario, cancelación de reservas, pagos y edición o eliminación completa de espacios.
-
 ## Requisitos
 
 - PHP 8.4 con PDO SQLite (versión comprobada con las dependencias de desarrollo).
 - Composer.
 - Node.js y npm.
-- SQLite habilitado en PHP.
 
 ## Instalación desde GitHub
 
@@ -108,8 +103,8 @@ Las credenciales se utilizan únicamente para pruebas académicas.
 - `docs/matriz-navegacion.md`: accesos por tipo de usuario.
 - `docs/bitacora.md`: registro de desarrollo.
 - `docs/hito2/`: evidencias correspondientes al Hito 2.
-- `docs/hito3/avance.md`: cálculo del avance funcional.
-- `docs/hito3/plan.md`: funciones que forman el 30% restante.
+- [Avance del Hito 3](docs/hito3/avance.md) y [plan de esa etapa](docs/hito3/plan.md). El 70 % corresponde al cierre del Hito 3.
+- [Incidencias y verificaciones del hito final](docs/hito-final/incidencias.md).
 
 ## Base de datos
 

@@ -14,7 +14,6 @@ class ClienteController extends Controller
 {
     public function dashboard(): View
     {
-        // Esto sirve para mostrar el resumen principal del cliente.
         $userId = auth()->id();
 
         $resumen = [
@@ -36,7 +35,6 @@ class ClienteController extends Controller
 
     public function espacios(Request $request): View
     {
-        // Esto sirve para buscar y filtrar los espacios disponibles.
         $request->validate([
             'tipo' => ['nullable', 'string', 'max:60'],
             'ubicacion' => ['nullable', 'string', 'max:100'],
@@ -64,7 +62,6 @@ class ClienteController extends Controller
 
     public function reservar(Request $request): View
     {
-        // Esto sirve para mostrar el formulario de una nueva reserva.
         $espacios = Espacio::where('estado', 'Disponible')
             ->orderBy('nombre')
             ->get();
@@ -84,7 +81,6 @@ class ClienteController extends Controller
 
     public function guardarReserva(Request $request): RedirectResponse
     {
-        // Esto sirve para guardar la reserva del cliente.
         $datos = $request->validate([
             'espacio' => ['required', 'integer', 'exists:espacios,id'],
             'fecha' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
@@ -149,7 +145,6 @@ class ClienteController extends Controller
 
     public function reservas(): View
     {
-        // Esto sirve para mostrar las reservas del cliente.
         $reservas = Reserva::with(['espacio', 'pago'])
             ->where('user_id', auth()->id())
             ->orderByDesc('fecha')
