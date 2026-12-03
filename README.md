@@ -21,13 +21,22 @@ Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El
 - Seeders para usuarios, espacios y reservas de prueba.
 - Pruebas automáticas para los módulos cliente y administrador.
 
+## Funciones del Hito final
+
+- Consulta de ocupación por día y bloqueo de cruces para reservas pendientes y confirmadas.
+- Cancelación de reservas futuras por su titular. Los pagos simulados se conservan como anulados.
+- Pago simulado desde Mis reservas, con importe proporcional a los minutos y a la tarifa por hora fijada al reservar. Para reservas anteriores a la migración se usa la tarifa disponible al migrar.
+- Confirmación administrativa manual o confirmación por pago simulado. El administrador no puede modificar una reserva pagada.
+- Edición y baja lógica de espacios. Se protegen los horarios, el aforo y las reservas activas, incluyendo las que están en curso.
+- Los horarios corresponden a America/Lima. Las pruebas automáticas utilizan SQLite en memoria.
+
 ## Avance del Hito 3
 
 El avance se ha organizado sobre las funciones principales del proyecto. Las funciones completadas representan el 70% y el 30% restante se concentra en prevención de cruces de horario, cancelación de reservas, pagos y edición o eliminación completa de espacios.
 
 ## Requisitos
 
-- PHP 8.3 o superior.
+- PHP 8.4 con PDO SQLite (versión comprobada con las dependencias de desarrollo).
 - Composer.
 - Node.js y npm.
 - SQLite habilitado en PHP.
@@ -41,21 +50,21 @@ composer install
 En Windows PowerShell:
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 php artisan key:generate
-New-Item database/database.sqlite -ItemType File -Force
+if (!(Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
 ```
 
-Crear la base y cargar datos de prueba:
+En un clon nuevo con base independiente, crear las tablas y cargar datos de demostración:
 
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate --seed
 ```
 
 Instalar y compilar recursos:
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
