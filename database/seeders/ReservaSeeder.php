@@ -20,14 +20,15 @@ class ReservaSeeder extends Seeder
             return;
         }
 
-        Reserva::updateOrCreate(
+        $confirmada = Reserva::firstOrCreate(
             [
                 'user_id' => $cliente->id,
                 'espacio_id' => $sala->id,
-                'fecha' => Carbon::today()->addDays(2)->toDateString(),
+                'fecha' => Carbon::today()->addDays(2)->toDateTimeString(),
                 'hora_inicio' => '09:00',
             ],
             [
+                'tarifa_hora' => $sala->tarifa,
                 'hora_fin' => '11:00',
                 'personas' => 4,
                 'observacion' => 'Trabajo grupal',
@@ -35,14 +36,19 @@ class ReservaSeeder extends Seeder
             ]
         );
 
-        Reserva::updateOrCreate(
+        if ($confirmada->estado === 'Confirmada') {
+            $confirmada->pago()->firstOrCreate([], ['importe_centimos' => $confirmada->importeCentimos(), 'estado' => 'Procesado']);
+        }
+
+        Reserva::firstOrCreate(
             [
                 'user_id' => $cliente->id,
                 'espacio_id' => $coworking->id,
-                'fecha' => Carbon::today()->addDays(4)->toDateString(),
+                'fecha' => Carbon::today()->addDays(4)->toDateTimeString(),
                 'hora_inicio' => '14:00',
             ],
             [
+                'tarifa_hora' => $coworking->tarifa,
                 'hora_fin' => '16:00',
                 'personas' => 3,
                 'observacion' => null,
