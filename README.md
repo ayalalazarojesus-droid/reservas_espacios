@@ -1,6 +1,6 @@
 # Sistema de Reservas de Espacios de Trabajo
 
-Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El desarrollo funcional del hito final está implementado. Para completar la entrega quedan pendientes el video, las capturas y el cierre del informe, la etiqueta `v1.0` y la verificación del acceso del docente al repositorio.
+Este proyecto fue desarrollado para el curso de Lenguaje de Programación III de la Universidad de Huánuco. La versión 1.0 corresponde al Hito final del Sistema de Reservas de Espacios de Trabajo y permite consultar, reservar y administrar espacios desde una aplicación web desarrollada con Laravel.
 
 ## Funcionalidades implementadas
 
