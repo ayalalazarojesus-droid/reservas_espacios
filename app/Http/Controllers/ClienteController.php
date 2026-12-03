@@ -6,6 +6,7 @@ use App\Models\Espacio;
 use App\Models\Reserva;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -23,7 +24,7 @@ class ClienteController extends Controller
             'pendientes' => Reserva::where('user_id', $userId)->where('estado', 'Pendiente')->count(),
         ];
 
-        $reservasRecientes = Reserva::with('espacio')
+        $reservasRecientes = Reserva::with(['espacio', 'pago'])
             ->where('user_id', $userId)
             ->orderByDesc('fecha')
             ->orderByDesc('hora_inicio')
@@ -36,6 +37,11 @@ class ClienteController extends Controller
     public function espacios(Request $request): View
     {
         // Esto sirve para buscar y filtrar los espacios disponibles.
+        $request->validate([
+            'tipo' => ['nullable', 'string', 'max:60'],
+            'ubicacion' => ['nullable', 'string', 'max:100'],
+            'capacidad' => ['nullable', 'integer', 'min:1', 'max:200'],
+        ]);
         $consulta = Espacio::query();
 
         if ($request->filled('tipo')) {
@@ -63,9 +69,17 @@ class ClienteController extends Controller
             ->orderBy('nombre')
             ->get();
 
-        $espacioSeleccionado = $request->query('espacio');
+        $request->validate([
+            'espacio' => ['nullable', 'integer'],
+            'fecha' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
+        ]);
+        $espacioSeleccionado = $request->integer('espacio');
+        $fecha = $request->input('fecha', now()->toDateString());
+        $ocupadas = Reserva::where('espacio_id', $espacioSeleccionado)
+            ->whereDate('fecha', $fecha)->whereIn('estado', Reserva::ACTIVAS)
+            ->orderBy('hora_inicio')->get(['hora_inicio', 'hora_fin']);
 
-        return view('cliente.reservar', compact('espacios', 'espacioSeleccionado'));
+        return view('cliente.reservar', compact('espacios', 'espacioSeleccionado', 'fecha', 'ocupadas'));
     }
 
     public function guardarReserva(Request $request): RedirectResponse
@@ -73,58 +87,70 @@ class ClienteController extends Controller
         // Esto sirve para guardar la reserva del cliente.
         $datos = $request->validate([
             'espacio' => ['required', 'integer', 'exists:espacios,id'],
-            'fecha' => ['required', 'date', 'after_or_equal:today'],
+            'fecha' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'hora_inicio' => ['required', 'date_format:H:i'],
             'hora_fin' => ['required', 'date_format:H:i', 'after:hora_inicio'],
             'personas' => ['required', 'integer', 'min:1'],
             'observacion' => ['nullable', 'string', 'max:250'],
         ]);
 
-        $espacio = Espacio::query()
-            ->whereKey((int) $datos['espacio'])
-            ->firstOrFail();
-
-        if ($espacio->estado !== 'Disponible') {
-            throw ValidationException::withMessages([
-                'espacio' => 'El espacio seleccionado no se encuentra disponible.',
+        DB::transaction(function () use ($datos) {
+            $espacio = Espacio::withTrashed()->whereKey($datos['espacio'])->firstOrFail();
+            $reserva = new Reserva([
+                'fecha' => $datos['fecha'],
+                'hora_inicio' => $datos['hora_inicio'],
+                'hora_fin' => $datos['hora_fin'],
+                'personas' => $datos['personas'],
+                'observacion' => $datos['observacion'] ?? null,
+                'espacio_id' => $espacio->id,
+                'user_id' => auth()->id(),
+                'estado' => 'Pendiente',
+                'tarifa_hora' => $espacio->tarifa,
             ]);
-        }
-
-        if ($datos['personas'] > $espacio->capacidad) {
-            throw ValidationException::withMessages([
-                'personas' => "La capacidad máxima de este espacio es de {$espacio->capacidad} personas.",
-            ]);
-        }
-
-        $horaApertura = substr((string) $espacio->hora_apertura, 0, 5);
-        $horaCierre = substr((string) $espacio->hora_cierre, 0, 5);
-
-        if ($datos['hora_inicio'] < $horaApertura || $datos['hora_fin'] > $horaCierre) {
-            throw ValidationException::withMessages([
-                'hora_inicio' => "El horario disponible para este espacio es de {$horaApertura} a {$horaCierre}.",
-            ]);
-        }
-
-        Reserva::create([
-            'user_id' => auth()->id(),
-            'espacio_id' => $espacio->id,
-            'fecha' => $datos['fecha'],
-            'hora_inicio' => $datos['hora_inicio'],
-            'hora_fin' => $datos['hora_fin'],
-            'personas' => $datos['personas'],
-            'observacion' => $datos['observacion'] ?? null,
-            'estado' => 'Pendiente',
-        ]);
+            $reserva->validarHorario($espacio);
+            $reserva->save();
+        });
 
         return redirect()
             ->route('cliente.reservas')
             ->with('mensaje', 'La reserva fue registrada correctamente.');
     }
 
+    public function cancelar(Reserva $reserva): RedirectResponse
+    {
+        abort_unless($reserva->user_id === auth()->id(), 403);
+        DB::transaction(function () use ($reserva) {
+            $reserva->refresh();
+            if (! $reserva->esCancelable()) {
+                throw ValidationException::withMessages(['estado' => 'Solo puedes cancelar reservas activas que aún no hayan comenzado.']);
+            }
+            $reserva->update(['estado' => 'Cancelada']);
+            $reserva->pago()->update(['estado' => 'Anulado']);
+        });
+
+        return to_route('cliente.reservas')->with('mensaje', 'Reserva cancelada. El horario quedó libre.');
+    }
+
+    public function pagar(Reserva $reserva): RedirectResponse
+    {
+        abort_unless($reserva->user_id === auth()->id(), 403);
+        DB::transaction(function () use ($reserva) {
+            $reserva->refresh();
+            if ($reserva->estado !== 'Pendiente' || $reserva->pago()->exists()) {
+                throw ValidationException::withMessages(['pago' => 'Solo puedes pagar una reserva pendiente una vez.']);
+            }
+            $reserva->validarHorario($reserva->espacio);
+            $reserva->pago()->create(['importe_centimos' => $reserva->importeCentimos(), 'estado' => 'Procesado']);
+            $reserva->update(['estado' => 'Confirmada']);
+        });
+
+        return to_route('cliente.reservas')->with('mensaje', 'Pago simulado registrado y reserva confirmada.');
+    }
+
     public function reservas(): View
     {
         // Esto sirve para mostrar las reservas del cliente.
-        $reservas = Reserva::with('espacio')
+        $reservas = Reserva::with(['espacio', 'pago'])
             ->where('user_id', auth()->id())
             ->orderByDesc('fecha')
             ->orderByDesc('hora_inicio')

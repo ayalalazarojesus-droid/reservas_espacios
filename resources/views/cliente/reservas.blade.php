@@ -28,6 +28,7 @@
                         <th>Horario</th>
                         <th>Personas</th>
                         <th>Estado</th>
+                        <th>Pago y acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,10 +42,27 @@
                             <td>
                                 <span class="badge {{ strtolower($reserva->estado) }}">{{ $reserva->estado }}</span>
                             </td>
+                            <td>
+                                @if($reserva->pago)
+                                    Pago simulado {{ strtolower($reserva->pago->estado) }} · S/ {{ number_format($reserva->pago->importe_centimos / 100, 2) }}
+                                @elseif($reserva->estado === 'Pendiente' && $reserva->esFutura())
+                                    <form method="POST" action="{{ route('cliente.reservas.pagar', $reserva) }}">
+                                        @csrf
+                                        <button class="button-small" type="submit">Simular pago de S/ {{ number_format($reserva->importeCentimos() / 100, 2) }}</button>
+                                    </form>
+                                @endif
+                                @if($reserva->esCancelable())
+                                    <form method="POST" action="{{ route('cliente.reservas.cancelar', $reserva) }}" onsubmit="return confirm('¿Cancelar esta reserva?')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button class="button-secondary" type="submit">Cancelar reserva</button>
+                                    </form>
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="empty-cell">Todavía no tienes reservas registradas.</td>
+                            <td colspan="7" class="empty-cell">Todavía no tienes reservas registradas.</td>
                         </tr>
                     @endforelse
                 </tbody>
