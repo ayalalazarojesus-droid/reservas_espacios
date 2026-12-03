@@ -1,6 +1,6 @@
-# Plan del 30% restante
+# Plan de trabajo al cierre del Hito 3
 
-El trabajo restante se concentra en cuatro funciones que todavía no forman parte del flujo terminado del sistema.
+Al cierre del Hito 3 quedaron cuatro funciones por desarrollar. El hito final incorporó pagos simulados y resolvió el retiro de espacios mediante baja lógica para conservar las reservas.
 
 | Funcionalidad pendiente | Peso | Prioridad | Fecha estimada |
 |---|---:|---|---|
@@ -10,4 +10,4 @@ El trabajo restante se concentra en cuatro funciones que todavía no forman part
 | Editar y eliminar completamente los datos de un espacio | 5% | Media | 27/11/2026 |
 | **Total restante** | **30%** |  |  |
 
-La siguiente etapa comenzará por la prevención de cruces de horario y el registro de pagos, porque ambas funciones afectan directamente el proceso principal de reserva.
+La implementación y las pruebas posteriores se describen en el [registro del hito final](../hito-final/incidencias.md).

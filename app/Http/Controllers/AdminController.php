@@ -15,7 +15,6 @@ class AdminController extends Controller
 {
     public function dashboard(): View
     {
-        // Esto sirve para mostrar el resumen general del administrador.
         $resumen = [
             'espacios' => Espacio::count(),
             'reservas' => Reserva::count(),
@@ -33,7 +32,6 @@ class AdminController extends Controller
 
     public function espacios(): View
     {
-        // Esto sirve para mostrar los espacios guardados en la base de datos.
         $espacios = Espacio::orderBy('nombre')->get();
 
         return view('admin.espacios', compact('espacios'));
@@ -41,7 +39,6 @@ class AdminController extends Controller
 
     public function crearEspacio(): View
     {
-        // Esto sirve para mostrar el formulario de un nuevo espacio.
         return view('admin.crear-espacio', ['tipos' => Espacio::TIPOS, 'espacio' => new Espacio]);
     }
 
@@ -84,13 +81,11 @@ class AdminController extends Controller
 
     public function editarDisponibilidad(Espacio $espacio): View
     {
-        // Esto sirve para mostrar la disponibilidad de un espacio.
         return view('admin.disponibilidad', compact('espacio'));
     }
 
     public function actualizarDisponibilidad(Request $request, Espacio $espacio): RedirectResponse
     {
-        // Esto sirve para actualizar el horario y el estado del espacio.
         return $this->guardarCambios($espacio, $request->validate($this->reglasDisponibilidad()));
     }
 
@@ -138,7 +133,6 @@ class AdminController extends Controller
 
     public function reservas(): View
     {
-        // Esto sirve para mostrar las reservas registradas por los clientes.
         $reservas = Reserva::with(['user', 'espacio', 'pago'])
             ->orderByDesc('fecha')
             ->orderByDesc('hora_inicio')
@@ -149,7 +143,6 @@ class AdminController extends Controller
 
     public function actualizarReserva(Request $request, Reserva $reserva): RedirectResponse
     {
-        // Esto sirve para cambiar el estado de una reserva.
         $datos = $request->validate([
             'estado' => ['required', 'in:Pendiente,Confirmada,Rechazada'],
         ]);

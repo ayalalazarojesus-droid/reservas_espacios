@@ -18,4 +18,4 @@ El porcentaje se distribuye sobre las funciones principales definidas para el Si
 | Edición y eliminación completa de espacios | 5% | 0% | 0% |
 | **Total** | **100%** |  | **70%** |
 
-El avance comprobable del proyecto es de 70%. Las funciones restantes se mantienen separadas para la siguiente etapa del proyecto.
+Al cierre del Hito 3, las funciones completadas sumaban el 70 % del alcance previsto.
