@@ -118,3 +118,19 @@ test('la reserva pagada no admite cambios administrativos', function () {
     $this->actingAs($this->admin)->patch(route('admin.reservas.estado', $this->reserva), ['estado' => 'Rechazada'])->assertSessionHasErrors('estado');
     expect($this->reserva->fresh()->estado)->toBe('Confirmada');
 });
+
+test('repetir los seeders conserva cambios del usuario y la agenda de demostración', function () {
+    $this->seed();
+    $usuario = User::where('email', 'cliente@test.com')->sole();
+    $usuario->update(['password' => 'una-clave-distinta']);
+    $hash = $usuario->password;
+    $espacio = Espacio::where('nombre', 'Sala de Estudio 1')->sole();
+    $espacio->update(['capacidad' => 15]);
+    $reservas = Reserva::count();
+    $this->travel(1)->days();
+    $this->seed();
+    expect($usuario->fresh()->password)->toBe($hash)
+        ->and($espacio->fresh()->capacidad)->toBe(15)
+        ->and(Reserva::count())->toBe($reservas);
+    $this->assertDatabaseCount('pagos', 1);
+});

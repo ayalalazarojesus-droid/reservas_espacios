@@ -18,7 +18,7 @@ class EspacioSeeder extends Seeder
         ];
 
         foreach ($espacios as $espacio) {
-            Espacio::updateOrCreate(
+            Espacio::withTrashed()->firstOrCreate(
                 ['nombre' => $espacio['nombre']],
                 $espacio
             );
