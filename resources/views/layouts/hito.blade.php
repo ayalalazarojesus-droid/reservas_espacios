@@ -62,7 +62,7 @@
 
         @if($errors->any())
             <div class="alert error">
-                Revisa los campos marcados antes de continuar.
+                {{ $errors->first() }}
             </div>
         @endif
 

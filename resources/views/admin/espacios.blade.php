@@ -46,6 +46,12 @@
                             <td><span class="badge {{ strtolower($espacio->estado) }}">{{ $espacio->estado }}</span></td>
                             <td>
                                 <a class="button-secondary" href="{{ route('admin.espacios.disponibilidad', $espacio) }}">Disponibilidad</a>
+                                <a class="button-secondary" href="{{ route('admin.espacios.editar', $espacio) }}">Editar</a>
+                                <form class="inline-form" method="POST" action="{{ route('admin.espacios.eliminar', $espacio) }}" onsubmit="return confirm('¿Dar de baja este espacio?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="button-small" type="submit">Dar de baja</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

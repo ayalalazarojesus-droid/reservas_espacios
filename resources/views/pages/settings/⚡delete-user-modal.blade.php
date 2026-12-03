@@ -19,7 +19,14 @@ new class extends Component {
             'password' => $this->currentPasswordRules(),
         ]);
 
-        tap(Auth::user(), $logout(...))->delete();
+        $user = Auth::user();
+        \Illuminate\Support\Facades\DB::transaction(function () use ($user, $logout) {
+            if ($user->reservas()->exists()) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['password' => 'La cuenta tiene historial de reservas y debe conservarse.']);
+            }
+            $logout();
+            $user->delete();
+        });
 
         $this->redirect('/', navigate: true);
     }

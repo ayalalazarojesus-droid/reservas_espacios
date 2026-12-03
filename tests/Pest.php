@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Espacio;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +45,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function crearEspacioParaAdmin(array $datos = []): Espacio
 {
-    // ..
+    return Espacio::create(array_merge([
+        'nombre' => 'Sala Administrativa',
+        'tipo' => 'Sala de reuniones',
+        'capacidad' => 10,
+        'ubicacion' => 'Edificio A, Piso 1',
+        'tarifa' => 25,
+        'estado' => 'Disponible',
+        'hora_apertura' => '08:00',
+        'hora_cierre' => '20:00',
+    ], $datos));
 }

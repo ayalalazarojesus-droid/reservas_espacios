@@ -21,6 +21,9 @@ Route::middleware(['auth', 'tipo:admin'])
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::get('/espacios', [AdminController::class, 'espacios'])->name('espacios');
         Route::get('/espacios/crear', [AdminController::class, 'crearEspacio'])->name('espacios.crear');
+        Route::get('/espacios/{espacio}/editar', [AdminController::class, 'editarEspacio'])->name('espacios.editar');
+        Route::put('/espacios/{espacio}', [AdminController::class, 'actualizarEspacio'])->name('espacios.actualizar');
+        Route::delete('/espacios/{espacio}', [AdminController::class, 'eliminarEspacio'])->name('espacios.eliminar');
         Route::post('/espacios/crear', [AdminController::class, 'guardarEspacio'])->name('espacios.guardar');
         Route::get('/espacios/{espacio}/disponibilidad', [AdminController::class, 'editarDisponibilidad'])->name('espacios.disponibilidad');
         Route::put('/espacios/{espacio}/disponibilidad', [AdminController::class, 'actualizarDisponibilidad'])->name('espacios.disponibilidad.actualizar');
@@ -34,6 +37,8 @@ Route::middleware(['auth', 'tipo:cliente'])
     ->group(function () {
         Route::get('/dashboard', [ClienteController::class, 'dashboard'])->name('dashboard');
         Route::get('/espacios', [ClienteController::class, 'espacios'])->name('espacios');
+        Route::patch('/reservas/{reserva}/cancelar', [ClienteController::class, 'cancelar'])->name('reservas.cancelar');
+        Route::post('/reservas/{reserva}/pago', [ClienteController::class, 'pagar'])->name('reservas.pagar');
         Route::get('/reservar', [ClienteController::class, 'reservar'])->name('reservar');
         Route::post('/reservar', [ClienteController::class, 'guardarReserva'])->name('reservar.guardar');
         Route::get('/reservas', [ClienteController::class, 'reservas'])->name('reservas');

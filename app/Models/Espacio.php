@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -23,6 +24,10 @@ use Illuminate\Support\Carbon;
  */
 class Espacio extends Model
 {
+    use SoftDeletes;
+
+    public const TIPOS = ['Sala de estudio', 'Sala de reuniones', 'Laboratorio', 'Coworking', 'Aula'];
+
     protected $fillable = [
         'nombre',
         'tipo',

@@ -10,6 +10,29 @@
     </section>
 
     <section class="form-panel">
+        <form method="GET" action="{{ route('cliente.reservar') }}">
+            <label for="consulta-espacio">Consultar ocupación de un espacio</label>
+            <select name="espacio" id="consulta-espacio" required>
+                @foreach($espacios as $espacio)
+                    <option value="{{ $espacio->id }}" @selected($espacioSeleccionado === $espacio->id)>{{ $espacio->nombre }}</option>
+                @endforeach
+            </select>
+            <label for="consulta-fecha">Fecha de consulta</label>
+            <input id="consulta-fecha" type="date" name="fecha" min="{{ now()->toDateString() }}" value="{{ $fecha }}" required>
+            <button class="button-secondary">Consultar horario</button>
+        </form>
+        @if($espacios->contains('id', $espacioSeleccionado))
+            <p>Horarios ocupados del {{ $fecha }}:
+                @forelse($ocupadas as $ocupada)
+                    {{ substr($ocupada->hora_inicio, 0, 5) }}–{{ substr($ocupada->hora_fin, 0, 5) }}{{ $loop->last ? '.' : ', ' }}
+                @empty
+                    Ninguna reserva activa.
+                @endforelse
+            </p>
+        @endif
+    </section>
+
+    <section class="form-panel">
         <form method="POST" action="{{ route('cliente.reservar.guardar') }}">
             @csrf
 
@@ -29,7 +52,7 @@
 
                 <div class="form-group">
                     <label for="fecha">Fecha</label>
-                    <input id="fecha" name="fecha" type="date" min="{{ now()->toDateString() }}" value="{{ old('fecha') }}">
+                    <input id="fecha" name="fecha" type="date" min="{{ now()->toDateString() }}" value="{{ old('fecha', $fecha) }}">
                     @error('fecha')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
 

@@ -42,6 +42,9 @@
                             <td>{{ $reserva->personas }}</td>
                             <td><span class="badge {{ strtolower($reserva->estado) }}">{{ $reserva->estado }}</span></td>
                             <td>
+                                @if($reserva->pago)
+                                    Pago simulado {{ strtolower($reserva->pago->estado) }} · S/ {{ number_format($reserva->pago->importe_centimos / 100, 2) }}
+                                @elseif($reserva->esFutura() && $reserva->estado !== 'Cancelada')
                                 <form class="inline-form" method="POST" action="{{ route('admin.reservas.estado', $reserva) }}">
                                     @csrf
                                     @method('PATCH')
@@ -52,6 +55,9 @@
                                     </select>
                                     <button class="button-small" type="submit">Guardar</button>
                                 </form>
+                                @else
+                                    Sin acciones disponibles
+                                @endif
                             </td>
                         </tr>
                     @empty
