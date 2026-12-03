@@ -6,7 +6,7 @@
 @section('contenido')
     <section class="page-heading">
         <h1>Registrar nuevo espacio</h1>
-        <p>Completa los datos solicitados. En este hito el formulario valida la información sin almacenarla.</p>
+        <p>Completa los datos para guardar el espacio en la base de datos.</p>
     </section>
 
     <section class="form-panel">
@@ -39,7 +39,7 @@
 
                 <div class="form-group">
                     <label for="ubicacion">Ubicación</label>
-                    <input id="ubicacion" name="ubicacion" type="text" value="{{ old('ubicacion') }}" placeholder="Ej. Piso 2">
+                    <input id="ubicacion" name="ubicacion" type="text" value="{{ old('ubicacion') }}" placeholder="Ej. Edificio A, Piso 2">
                     @error('ubicacion')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
 
@@ -53,23 +53,29 @@
                     <label for="estado">Estado</label>
                     <select id="estado" name="estado">
                         <option value="">Seleccione un estado</option>
-                        <option value="Disponible" @selected(old('estado') === 'Disponible')>Disponible</option>
+                        <option value="Disponible" @selected(old('estado', 'Disponible') === 'Disponible')>Disponible</option>
                         <option value="Reservado" @selected(old('estado') === 'Reservado')>Reservado</option>
                         <option value="Mantenimiento" @selected(old('estado') === 'Mantenimiento')>Mantenimiento</option>
                     </select>
                     @error('estado')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
 
-                <div class="form-group full">
-                    <label for="descripcion">Descripción</label>
-                    <textarea id="descripcion" name="descripcion" placeholder="Descripción breve del espacio">{{ old('descripcion') }}</textarea>
-                    @error('descripcion')<span class="field-error">{{ $message }}</span>@enderror
+                <div class="form-group">
+                    <label for="hora_apertura">Hora de apertura</label>
+                    <input id="hora_apertura" name="hora_apertura" type="time" value="{{ old('hora_apertura', '08:00') }}">
+                    @error('hora_apertura')<span class="field-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="hora_cierre">Hora de cierre</label>
+                    <input id="hora_cierre" name="hora_cierre" type="time" value="{{ old('hora_cierre', '20:00') }}">
+                    @error('hora_cierre')<span class="field-error">{{ $message }}</span>@enderror
                 </div>
             </div>
 
             <div class="form-actions">
                 <a class="button-secondary" href="{{ route('admin.espacios') }}">Cancelar</a>
-                <button class="button" type="submit">Validar espacio</button>
+                <button class="button" type="submit">Guardar espacio</button>
             </div>
         </form>
     </section>

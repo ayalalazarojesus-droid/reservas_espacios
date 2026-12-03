@@ -13,17 +13,14 @@ class ClienteController extends Controller
 {
     public function dashboard(): View
     {
+        // Esto sirve para mostrar el resumen principal del cliente.
         $userId = auth()->id();
 
         $resumen = [
             'espacios' => Espacio::where('estado', 'Disponible')->count(),
             'reservas' => Reserva::where('user_id', $userId)->count(),
-            'confirmadas' => Reserva::where('user_id', $userId)
-                ->where('estado', 'Confirmada')
-                ->count(),
-            'pendientes' => Reserva::where('user_id', $userId)
-                ->where('estado', 'Pendiente')
-                ->count(),
+            'confirmadas' => Reserva::where('user_id', $userId)->where('estado', 'Confirmada')->count(),
+            'pendientes' => Reserva::where('user_id', $userId)->where('estado', 'Pendiente')->count(),
         ];
 
         $reservasRecientes = Reserva::with('espacio')
@@ -36,15 +33,32 @@ class ClienteController extends Controller
         return view('cliente.dashboard', compact('resumen', 'reservasRecientes'));
     }
 
-    public function espacios(): View
+    public function espacios(Request $request): View
     {
-        $espacios = Espacio::orderBy('nombre')->get();
+        // Esto sirve para buscar y filtrar los espacios disponibles.
+        $consulta = Espacio::query();
 
-        return view('cliente.espacios', compact('espacios'));
+        if ($request->filled('tipo')) {
+            $consulta->where('tipo', $request->string('tipo')->toString());
+        }
+
+        if ($request->filled('ubicacion')) {
+            $consulta->where('ubicacion', 'like', '%'.$request->string('ubicacion')->toString().'%');
+        }
+
+        if ($request->filled('capacidad')) {
+            $consulta->where('capacidad', '>=', (int) $request->input('capacidad'));
+        }
+
+        $espacios = $consulta->orderBy('nombre')->get();
+        $tipos = Espacio::query()->select('tipo')->distinct()->orderBy('tipo')->pluck('tipo');
+
+        return view('cliente.espacios', compact('espacios', 'tipos'));
     }
 
     public function reservar(Request $request): View
     {
+        // Esto sirve para mostrar el formulario de una nueva reserva.
         $espacios = Espacio::where('estado', 'Disponible')
             ->orderBy('nombre')
             ->get();
@@ -56,6 +70,7 @@ class ClienteController extends Controller
 
     public function guardarReserva(Request $request): RedirectResponse
     {
+        // Esto sirve para guardar la reserva del cliente.
         $datos = $request->validate([
             'espacio' => ['required', 'integer', 'exists:espacios,id'],
             'fecha' => ['required', 'date', 'after_or_equal:today'],
@@ -81,6 +96,15 @@ class ClienteController extends Controller
             ]);
         }
 
+        $horaApertura = substr((string) $espacio->hora_apertura, 0, 5);
+        $horaCierre = substr((string) $espacio->hora_cierre, 0, 5);
+
+        if ($datos['hora_inicio'] < $horaApertura || $datos['hora_fin'] > $horaCierre) {
+            throw ValidationException::withMessages([
+                'hora_inicio' => "El horario disponible para este espacio es de {$horaApertura} a {$horaCierre}.",
+            ]);
+        }
+
         Reserva::create([
             'user_id' => auth()->id(),
             'espacio_id' => $espacio->id,
@@ -99,6 +123,7 @@ class ClienteController extends Controller
 
     public function reservas(): View
     {
+        // Esto sirve para mostrar las reservas del cliente.
         $reservas = Reserva::with('espacio')
             ->where('user_id', auth()->id())
             ->orderByDesc('fecha')

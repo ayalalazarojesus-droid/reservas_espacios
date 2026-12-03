@@ -1,6 +1,6 @@
 # Sistema de Reservas de Espacios de Trabajo
 
-Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El estado actual incorpora la base del Hito 1 y el módulo principal del cliente correspondiente al Hito 2.
+Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El estado actual corresponde al Hito 3 y presenta un 70% de avance funcional verificable.
 
 ## Funcionalidades implementadas
 
@@ -8,16 +8,22 @@ Proyecto desarrollado en Laravel para el curso Lenguaje de Programación III. El
 - Roles `admin` y `cliente` con rutas protegidas por middleware.
 - Redirección al panel correspondiente según el tipo de usuario.
 - Bloqueo 403 cuando un usuario intenta ingresar al módulo de otro rol.
-- Diseño común con branding y menú desplegable.
-- Modelo `Espacio` con datos almacenados en la base de datos.
-- Modelo `Reserva` relacionado con usuario y espacio.
-- Listado de espacios obtenido mediante Eloquent.
-- Formulario de reserva con validación de datos.
-- Registro real de reservas en la tabla `reservas`.
-- Historial de reservas filtrado por el usuario autenticado.
-- Dashboard del cliente con conteos reales.
+- Diseño común con menú desplegable y estilos del proyecto.
+- Espacios y reservas almacenados en SQLite mediante Eloquent.
+- Consulta y filtrado de espacios por tipo, ubicación y capacidad.
+- Registro de reservas con validación de capacidad, fecha y horario del espacio.
+- Historial de reservas del cliente autenticado.
+- Panel del administrador con información obtenida de la base de datos.
+- Registro de nuevos espacios desde el módulo administrador.
+- Administración del estado y horario disponible de cada espacio.
+- Consulta de reservas reales desde el módulo administrador.
+- Actualización del estado de las reservas.
 - Seeders para usuarios, espacios y reservas de prueba.
-- Pruebas automáticas del módulo principal del cliente.
+- Pruebas automáticas para los módulos cliente y administrador.
+
+## Avance del Hito 3
+
+El avance se ha organizado sobre las funciones principales del proyecto. Las funciones completadas representan el 70% y el 30% restante se concentra en prevención de cruces de horario, cancelación de reservas, pagos y edición o eliminación completa de espacios.
 
 ## Requisitos
 
@@ -77,6 +83,7 @@ Las credenciales se utilizan únicamente para pruebas académicas.
 - `/admin/dashboard`
 - `/admin/espacios`
 - `/admin/espacios/crear`
+- `/admin/espacios/{espacio}/disponibilidad`
 - `/admin/reservas`
 
 ### Cliente
@@ -90,13 +97,11 @@ Las credenciales se utilizan únicamente para pruebas académicas.
 
 - `docs/branding.md`: identidad visual del sistema.
 - `docs/matriz-navegacion.md`: accesos por tipo de usuario.
-- `docs/bitacora.md` y `docs/bitacora.docx`: registro de desarrollo.
-- `docs/hito2/avance.md` y `avance.docx`: estado del módulo cliente.
-- `docs/hito2/pruebas.md` y `pruebas.docx`: pruebas manuales realizadas.
-- `docs/hito2/capturas/`: evidencias visuales del Hito 2.
-- `docs/hito2/video.md`: enlace al video de demostración alojado en Google Drive.
-- `docs/hito2/informe-evidencias-hito2.docx`: informe de evidencias.
+- `docs/bitacora.md`: registro de desarrollo.
+- `docs/hito2/`: evidencias correspondientes al Hito 2.
+- `docs/hito3/avance.md`: cálculo del avance funcional.
+- `docs/hito3/plan.md`: funciones que forman el 30% restante.
 
 ## Base de datos
 
-El proyecto utiliza SQLite en el entorno de desarrollo. El archivo de base local no se versiona; las tablas se reconstruyen mediante migraciones y los datos de demostración mediante seeders. También se incluye `database/script.sql` como referencia de la estructura utilizada.
+El proyecto utiliza SQLite en el entorno de desarrollo. El archivo local de la base no se versiona. La estructura se reconstruye mediante migraciones y los datos de demostración se cargan mediante seeders. También se incluye `database/script.sql` como referencia.

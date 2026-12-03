@@ -1,4 +1,5 @@
-
+-- Estructura principal actualizada para el Hito 3.
+-- La fuente oficial de la estructura son las migraciones de Laravel.
 
 CREATE TABLE espacios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -8,6 +9,8 @@ CREATE TABLE espacios (
     ubicacion VARCHAR(255) NOT NULL,
     tarifa DECIMAL(8,2) NOT NULL DEFAULT 0,
     estado VARCHAR(255) NOT NULL DEFAULT 'Disponible',
+    hora_apertura TIME NOT NULL DEFAULT '08:00',
+    hora_cierre TIME NOT NULL DEFAULT '20:00',
     created_at DATETIME NULL,
     updated_at DATETIME NULL
 );

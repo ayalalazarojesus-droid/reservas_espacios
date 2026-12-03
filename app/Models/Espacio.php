@@ -15,6 +15,8 @@ use Illuminate\Support\Carbon;
  * @property string $ubicacion
  * @property string $tarifa
  * @property string $estado
+ * @property string $hora_apertura
+ * @property string $hora_cierre
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Reserva> $reservas
@@ -28,6 +30,8 @@ class Espacio extends Model
         'ubicacion',
         'tarifa',
         'estado',
+        'hora_apertura',
+        'hora_cierre',
     ];
 
     /**

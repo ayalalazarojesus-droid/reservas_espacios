@@ -644,3 +644,72 @@ tr:last-child td {
     background: #fee2e2;
     color: #991b1b;
 }
+
+.filter-panel {
+    margin-bottom: 18px;
+    padding: 18px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.inline-form select {
+    min-width: 115px;
+    padding: 7px 8px;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+    background: var(--blanco);
+}
+
+.button-small {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 3px;
+    background: var(--secundario);
+    color: var(--blanco);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button-small:hover {
+    background: var(--primario);
+}
+
+.badge.rechazada {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        justify-content: flex-end;
+    }
+}
